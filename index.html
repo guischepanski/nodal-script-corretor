@@ -114,6 +114,17 @@ section.band{padding-block:96px;border-top:1px solid var(--line)}
 .calc .out p{color:var(--ink-muted);margin-top:14px;font-size:16px}
 .calc .out p b{color:var(--ink);font-weight:600}
 .calc .out .btn{margin-top:24px;align-self:flex-start}
+.flabel{display:block;font-size:14px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px}
+.seg button{font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:11px 10px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-checked=true]{background:var(--accent);color:var(--accent-ink)}
+#parteField{transition:opacity .25s ease}
+#parteField.off{opacity:.35;pointer-events:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #DCDAD3}
+.split div{min-width:0}
+.split dt{font-size:13px;color:var(--ink-muted)}
+.split dd{margin:4px 0 0;font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.split div:last-child dd{color:var(--ink-accent)}
 
 /* etapas */
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:48px}
@@ -207,14 +218,17 @@ footer img{width:28px;display:block}
 .sticky{display:none}
 
 /* aviso antes de sair */
+.leave[hidden]{display:none!important}
 .leave{position:fixed;inset:0;z-index:50;background:rgba(10,12,14,.72);display:grid;place-items:center;padding:20px}
-.leave .panel{background:var(--paper);color:var(--ink);border-radius:24px;max-width:460px;width:100%;padding:36px 32px;text-align:center;animation:rise .3s ease both}
+.leave .panel{position:relative;background:var(--paper);color:var(--ink);border-radius:24px;max-width:460px;width:100%;padding:40px 32px 30px;text-align:center;animation:rise .3s ease both}
+.leave .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#E6E4DD;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.leave .x:hover{background:#DCDAD3}
 .leave .kick{color:var(--ink-muted)}
 .leave h3{font-size:30px;line-height:1.12;margin-top:12px}
 .leave h3 em{color:var(--ink-accent)}
 .leave p{color:var(--ink-muted);margin-top:12px;font-size:16px}
 .leave .btn{width:100%;margin-top:22px}
-.leave .no{margin-top:12px;background:none;border:0;color:var(--ink-muted);font-size:14px;cursor:pointer;text-decoration:underline;font-family:var(--sans)}
+.leave .no{display:block;width:100%;margin-top:10px;padding:12px;background:none;border:0;color:var(--ink-muted);font-size:15px;cursor:pointer;text-decoration:underline;font-family:var(--sans)}
 
 @media (max-width:980px){
   .hero{padding-block:44px 64px}
@@ -255,14 +269,14 @@ footer img{width:28px;display:block}
 </style>
 
 <div class="promo" role="note"><div class="wrap">
-  <span>Preço de lançamento: <s>R$ 47,99</s> por R$ 14,99</span>
+  <span>Preço de lançamento: <s>R$ 67,99</s> por R$ 29,99</span>
   <span data-timer-wrap hidden>· termina em <span class="timer" data-timer="short"></span></span>
   <span data-timer-fallback>· por tempo limitado</span>
 </div></div>
 
 <header class="top"><div class="wrap">
   <img src="assets/nodal-lockup-claro.svg" alt="Nodal" width="118" height="31">
-  <a class="mini" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="topo"><s>R$ 47,99</s> Comprar por R$ 14,99</a>
+  <a class="mini" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="topo"><s>R$ 67,99</s> Comprar por R$ 29,99</a>
 </div></header>
 
 <main>
@@ -271,9 +285,9 @@ footer img{width:28px;display:block}
     <div class="kick">Script de vendas · para corretores de imóveis</div>
     <h1>O lead chegou.<br>E agora, <em>o que você responde?</em></h1>
     <p class="lead">Mais de 60 mensagens prontas para copiar no WhatsApp: da primeira resposta ao pedido de indicação, passando por visita, follow-up e as 12 objeções que mais travam a venda.</p>
-    <div class="price-line"><s>De R$ 47,99</s><strong>R$ 14,99</strong><span class="off">69% OFF NO LANÇAMENTO</span></div>
+    <div class="price-line"><s>De R$ 67,99</s><strong>R$ 29,99</strong><span class="off">55% OFF NO LANÇAMENTO</span></div>
     <div class="cta">
-      <a class="btn pulse" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="hero">Quero o script por R$ 14,99</a>
+      <a class="btn pulse" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="hero">Quero o script por R$ 29,99</a>
     </div>
     <div class="trust"><span>Acesso imediato</span><span>Garantia de 7 dias</span><span>Pagamento seguro pela Kiwify</span></div>
   </div>
@@ -313,19 +327,36 @@ footer img{width:28px;display:block}
     <div class="in">
       <div class="field">
         <label for="valor">Valor médio do imóvel que você vende <output id="valorOut" class="num">R$ 350.000</output></label>
-        <input id="valor" type="range" min="100000" max="2000000" step="10000" value="350000">
-        <small>De R$ 100 mil a R$ 2 milhões</small>
+        <input id="valor" type="range" min="100000" max="3000000" step="10000" value="350000">
+        <small>De R$ 100 mil a R$ 3 milhões</small>
       </div>
       <div class="field">
-        <label for="comissao">Sua parte da comissão <output id="comissaoOut" class="num">2,5%</output></label>
-        <input id="comissao" type="range" min="0.5" max="6" step="0.1" value="2.5">
-        <small>O que fica com você depois da divisão com a imobiliária</small>
+        <label for="bruta">Comissão total da venda <output id="brutaOut" class="num">6,0%</output></label>
+        <input id="bruta" type="range" min="3" max="8" step="0.5" value="6">
+        <small>O padrão de mercado é 6% sobre o valor do imóvel</small>
+      </div>
+      <div class="field">
+        <span class="flabel">Como você trabalha</span>
+        <div class="seg" role="radiogroup" aria-label="Como você trabalha">
+          <button type="button" role="radio" aria-checked="true" data-modo="imob">Com imobiliária</button>
+          <button type="button" role="radio" aria-checked="false" data-modo="auto">Autônomo</button>
+        </div>
+        <small id="modoNota">A comissão é dividida entre você e a imobiliária</small>
+      </div>
+      <div class="field" id="parteField">
+        <label for="parte">Sua parte da comissão <output id="parteOut" class="num">40%</output></label>
+        <input id="parte" type="range" min="20" max="80" step="5" value="40">
+        <small>Quanto dos <span id="brutaTxt">6%</span> fica com você depois da divisão</small>
       </div>
     </div>
     <div class="out" aria-live="polite">
       <div class="kick">Uma venda a mais paga o script</div>
-      <div class="big num"><span id="vezes">583</span><span class="x">×</span></div>
-      <p>Sua comissão numa venda: <b id="ganho" class="num">R$ 8.750</b>. O script custa <b>R$ 14,99</b> no lançamento.</p>
+      <div class="big num"><span id="vezes">280</span><span class="x">×</span></div>
+      <dl class="split">
+        <div><dt>Comissão total <span id="brutaPct">(6%)</span></dt><dd id="total" class="num">R$ 21.000</dd></div>
+        <div><dt>Fica com você <span id="partePct">(40%)</span></dt><dd id="ganho" class="num">R$ 8.400</dd></div>
+      </dl>
+      <p>O script custa <b>R$ 29,99</b> no lançamento. Uma venda a mais já paga o investimento muitas vezes.</p>
       <a class="btn" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="calculadora">Quero converter mais leads</a>
     </div>
   </div>
@@ -349,8 +380,8 @@ footer img{width:28px;display:block}
     <div class="step"><em>09</em><div><h3>Pós-venda</h3><p>Quatro mensagens que transformam o cliente em indicação.</p></div></div>
   </div>
   <div class="inline-cta">
-    <a class="btn" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="etapas">Quero as 9 etapas por R$ 14,99</a>
-    <span class="micro">Menos de R$ 0,25 por mensagem pronta</span>
+    <a class="btn" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="etapas">Quero as 9 etapas por R$ 29,99</a>
+    <span class="micro">Menos de R$ 0,45 por mensagem pronta</span>
   </div>
 </div></section>
 
@@ -437,12 +468,12 @@ footer img{width:28px;display:block}
     <div class="box">
       <span class="ribbon">PREÇO DE LANÇAMENTO</span>
       <div class="kick">Acesso imediato</div>
-      <p class="from">De <s>R$ 47,99</s> por</p>
-      <div class="now num"><small>R$</small>14,99</div>
-      <span class="save">Você economiza R$ 33,00</span>
-      <a class="btn pulse" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="oferta">Garantir por R$ 14,99</a>
-      <div class="timerbox" data-timer-wrap hidden>O preço volta para R$ 47,99 em<br><span class="timer" data-timer="long"></span></div>
-      <p class="micro" data-timer-fallback>Preço de lançamento por tempo limitado. Depois, volta para R$ 47,99.</p>
+      <p class="from">De <s>R$ 67,99</s> por</p>
+      <div class="now num"><small>R$</small>29,99</div>
+      <span class="save">Você economiza R$ 38,00</span>
+      <a class="btn pulse" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="oferta">Garantir por R$ 29,99</a>
+      <div class="timerbox" data-timer-wrap hidden>O preço volta para R$ 67,99 em<br><span class="timer" data-timer="long"></span></div>
+      <p class="micro" data-timer-fallback>Preço de lançamento por tempo limitado. Depois, volta para R$ 67,99.</p>
       <div class="guarantee"><span class="seal">7</span><div><b>Garantia de 7 dias</b>Se não fizer sentido para você, peça o reembolso dentro do prazo.</div></div>
     </div>
   </div>
@@ -451,7 +482,7 @@ footer img{width:28px;display:block}
 <section class="band"><div class="wrap">
   <div class="head"><div class="kick">Perguntas frequentes</div><h2>Antes de <em>comprar.</em></h2></div>
   <div class="faq">
-    <details><summary>Por que está tão barato?</summary><p>É o preço de lançamento, por pouco tempo. Depois, o script volta para o valor normal de R$ 47,99.</p></details>
+    <details><summary>Por que está tão barato?</summary><p>É o preço de lançamento, por pouco tempo. Depois, o script volta para o valor normal de R$ 67,99.</p></details>
     <details><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento, você recebe o acesso por e-mail.</p></details>
     <details><summary>Serve para quem está começando?</summary><p>Sim. As mensagens estão prontas: você só troca os campos destacados, como o nome do cliente e o bairro. Quem já tem experiência ganha um padrão para não esquecer nenhuma etapa.</p></details>
     <details><summary>Funciona para lançamento e para imóvel usado?</summary><p>Sim. Os modelos servem para venda de imóveis novos e usados, e há um bônus para conversar com proprietários.</p></details>
@@ -463,8 +494,8 @@ footer img{width:28px;display:block}
 <section class="final"><div class="wrap">
   <div class="kick">Script de vendas · Nodal</div>
   <h2>O próximo lead já está chegando. <em>Tenha a resposta pronta.</em></h2>
-  <a class="btn pulse" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="final">Quero o script por R$ 14,99</a>
-  <p class="micro" style="margin-top:16px">De R$ 47,99 · acesso imediato · garantia de 7 dias</p>
+  <a class="btn pulse" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="final">Quero o script por R$ 29,99</a>
+  <p class="micro" style="margin-top:16px">De R$ 67,99 · acesso imediato · garantia de 7 dias</p>
 </div></section>
 </main>
 
@@ -475,17 +506,18 @@ footer img{width:28px;display:block}
 </div></footer>
 
 <div class="sticky">
-  <span><s>R$ 47,99</s><b>R$ 14,99</b></span>
+  <span><s>R$ 67,99</s><b>R$ 29,99</b></span>
   <a class="btn" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="barra">Quero o script</a>
 </div>
 
 <div class="leave" id="leave" hidden role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
   <div class="panel">
+    <button class="x" type="button" data-close aria-label="Fechar">×</button>
     <div class="kick">Antes de sair</div>
     <h3 id="leaveTitle">O preço de lançamento é <em>por pouco tempo.</em></h3>
-    <p>Hoje o script sai por R$ 14,99. Depois, volta para R$ 47,99. São mais de 60 mensagens prontas e 7 dias de garantia.</p>
-    <a class="btn" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="saida">Garantir por R$ 14,99</a>
-    <button class="no" type="button" id="leaveNo">Agora não</button>
+    <p>Hoje o script sai por R$ 29,99. Depois, volta para R$ 67,99. São mais de 60 mensagens prontas e 7 dias de garantia.</p>
+    <a class="btn" href="https://pay.kiwify.com.br/rX8fiIl" target="_blank" rel="noopener" data-cta="saida">Garantir por R$ 29,99</a>
+    <button class="no" type="button" data-close>Agora não</button>
   </div>
 </div>
 
@@ -497,16 +529,51 @@ footer img{width:28px;display:block}
 
   var brl = function(n){ return "R$ " + Math.round(n).toLocaleString("pt-BR"); };
 
-  /* calculadora */
-  var valor = document.getElementById("valor"), com = document.getElementById("comissao");
-  function calc(){
-    var v = +valor.value, c = +com.value, g = v * c / 100;
-    document.getElementById("valorOut").textContent = brl(v);
-    document.getElementById("comissaoOut").textContent = c.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) + "%";
-    document.getElementById("ganho").textContent = brl(g);
-    document.getElementById("vezes").textContent = Math.floor(g / 14.99).toLocaleString("pt-BR");
+  /* calculadora: comissão bruta (padrão 6%) dividida com a imobiliária, ou inteira para o autônomo */
+  var valor = document.getElementById("valor"), bruta = document.getElementById("bruta"), parte = document.getElementById("parte");
+  var parteField = document.getElementById("parteField"), modo = "imob", shownVezes = 280, anim;
+  var pct = function(n, d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}) + "%"; };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countTo(target){
+    var el = document.getElementById("vezes"), from = shownVezes, t0 = null;
+    cancelAnimationFrame(anim);
+    if (reduceMotion) { el.textContent = target.toLocaleString("pt-BR"); shownVezes = target; return; }
+    function step(t){
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (target - from) * e);
+      el.textContent = v.toLocaleString("pt-BR"); shownVezes = v;
+      if (k < 1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
+    clearTimeout(countTo.t);
+    countTo.t = setTimeout(function(){ cancelAnimationFrame(anim); el.textContent = target.toLocaleString("pt-BR"); shownVezes = target; }, 520);
   }
-  valor.addEventListener("input", calc); com.addEventListener("input", calc); calc();
+  function calc(){
+    var v = +valor.value, b = +bruta.value, share = modo === "auto" ? 100 : +parte.value;
+    var total = v * b / 100, ganho = total * share / 100;
+    document.getElementById("valorOut").textContent = brl(v);
+    document.getElementById("brutaOut").textContent = pct(b, 1);
+    document.getElementById("brutaTxt").textContent = pct(b, 1).replace(",0", "");
+    document.getElementById("parteOut").textContent = pct(+parte.value, 0);
+    document.getElementById("brutaPct").textContent = "(" + pct(b, 1).replace(",0", "") + ")";
+    document.getElementById("partePct").textContent = "(" + share + "%)";
+    document.getElementById("total").textContent = brl(total);
+    document.getElementById("ganho").textContent = brl(ganho);
+    countTo(Math.floor(ganho / 29.99));
+  }
+  [valor, bruta, parte].forEach(function(i){ i.addEventListener("input", calc); });
+  document.querySelectorAll(".seg button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      modo = btn.dataset.modo;
+      document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-checked", x === btn ? "true" : "false"); });
+      parteField.classList.toggle("off", modo === "auto");
+      document.getElementById("modoNota").textContent = modo === "auto"
+        ? "Sem divisão: a comissão inteira fica com você"
+        : "A comissão é dividida entre você e a imobiliária";
+      calc();
+    });
+  });
+  calc();
 
   /* objeções interativas */
   var OBJ = [
@@ -561,19 +628,24 @@ footer img{width:28px;display:block}
   var leave = document.getElementById("leave"), shown = false;
   try { shown = sessionStorage.getItem("nodal-leave") === "1"; } catch(e) {}
   function openLeave(){
-    if (shown) return; shown = true;
+    if (shown || !leave) return; shown = true;
     try { sessionStorage.setItem("nodal-leave","1"); } catch(e) {}
     leave.hidden = false; leave.querySelector(".btn").focus();
   }
-  function closeLeave(){ leave.hidden = true; }
+  function closeLeave(){
+    shown = true;
+    try { sessionStorage.setItem("nodal-leave","1"); } catch(e) {}
+    if (leave && leave.parentNode) leave.parentNode.removeChild(leave);
+    leave = null;
+  }
   if (window.matchMedia("(pointer:fine)").matches) {
     setTimeout(function(){
       document.addEventListener("mouseout", function(e){ if (!e.relatedTarget && e.clientY <= 0) openLeave(); });
     }, 8000);
   }
-  document.getElementById("leaveNo").addEventListener("click", closeLeave);
+  leave.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); closeLeave(); }); });
   leave.addEventListener("click", function(e){ if (e.target === leave) closeLeave(); });
-  leave.querySelector(".btn").addEventListener("click", closeLeave);
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !leave.hidden) closeLeave(); });
+  leave.querySelector(".btn").addEventListener("click", function(){ setTimeout(closeLeave, 0); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && leave && !leave.hidden) closeLeave(); });
 })();
 </script>
